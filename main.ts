@@ -77,6 +77,7 @@ await runBars({
     if (bar === undefined) return [];
     const close = BigInt(bar.c);
     const open = BigInt(bar.o);
+    if (open <= 0n) return []; // corrupt bar: a non-positive open cannot confirm a reversal
     closes.push(close);
 
     const held = state.positions.get(SYMBOL);
